@@ -267,22 +267,6 @@ img {
   object-position: center 50%;
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 5%;
-}
-
-.hero-overlay h1 {
-  color: #000;
-  font-family: Arial, sans-serif;
-  font-size: clamp(24px, 3vw, 36px);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
 /* ---------- PRODUCTS PAGE ---------- */
 
 .products-section {
