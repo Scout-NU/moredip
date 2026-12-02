@@ -1,31 +1,54 @@
+import Image from "next/image";
 import TextConveyor from "../components/text-conveyor";
+
+/* Photos and captions for the "Why MoreDip?" circles */
+const whyMoreDip = [
+  {
+    image: "/images/why-sampling.jpg",
+    alt: "MoreDip samples being served at a table",
+    label: "WOMAN OWNED",
+  },
+  {
+    image: "/images/why-friends.jpg",
+    alt: "Two friends holding up MoreDip tubs",
+    label: "reason why",
+  },
+  {
+    image: "/images/why-booth.jpg",
+    alt: "MoreDip booth at an outdoor market",
+    label: "reason why",
+  },
+  {
+    image: "/images/why-tubs.jpg",
+    alt: "Mexican Street Corn and Spinach Artichoke tubs up close",
+    label: "reason why",
+  },
+];
 
 export default function Home() {
     return (
       <div className="w-full min-w-0 overflow-x-clip">
 
-       <section
-          id="aboutPage"
-          className="flex min-h-[350x] w-full items-center justify-center bg-[#d9d9d9] bg-cover bg-center px-8 py-12 sm:px-12 md:min-h-[400px] lg:px-16"
-          style={{
-            backgroundImage: "url('/images/abouthero.png')",
-          }}
-        >
-          <h1 className="font-league text-center text-[128px] font-normal leading-[1.05] text-[#d62050] sm:text-[54px] lg:text-[90px]">
-          Not your average snack
-        </h1>
-
+      <section id="aboutPage" className="w-full">
+        <Image
+          src="/images/about-header-tubs.jpg"
+          alt="Three MoreDip tubs on sand"
+          width={2048}
+          height={459}
+          priority
+          className="block h-auto w-full"
+        />
       </section>
 
       <section
         id="home"
         className="grid min-h-[480px] w-full grid-cols-1 bg-[#FFF2DF] md:min-h-[550px] md:grid-cols-2"
       >
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center py-12">
     <div
-      className="aspect-square w-[min(70vw,360px)] overflow-hidden rounded-full bg-[#d9d9d9] bg-cover bg-center"
+      className="aspect-square w-[min(80vw,500px)] overflow-hidden rounded-full bg-[#d9d9d9] bg-cover bg-center"
       style={{
-        backgroundImage: "url('/images/tub-mexican-corn.png')",
+        backgroundImage: "url('/images/about-labeling-tubs.jpg')",
       }}
     />
   </div>
@@ -42,24 +65,29 @@ export default function Home() {
       </section>
 
       {/* Conveyor strip */}
-    <TextConveyor
+    {/* <TextConveyor
       text="BIG DIP ENERGY."
       background="#F94513"
       color="#FFD208"
-    />
+    /> */}
 
     {/* Why MoreDip */}
-<section className="w-full bg-[#17A6DE] px-8 py-16 sm:px-12 lg:px-16 lg:py-24">
+<section className="w-full bg-[#d62050] px-8 py-16 sm:px-12 lg:px-16 lg:py-24">
   <h2 className="font-league text-center text-[40px] font-normal leading-[1.05] text-[#FFD208] sm:text-[54px] lg:text-[70px]">
     Why MoreDip?
   </h2>
 
-  <div className="mx-auto mt-12 grid max-w-[1200px] grid-cols-2 gap-x-8 gap-y-12 lg:mt-16 lg:grid-cols-4">
-    {[1, 2, 3, 4].map((n) => (
-      <div key={n} className="flex flex-col items-center text-center">
-        <div className="aspect-square w-[min(35vw,200px)] rounded-full bg-[#d9d9d9] bg-cover bg-center" />
+  <div className="mx-auto mt-12 grid max-w-[1400px] grid-cols-2 gap-x-8 gap-y-12 lg:mt-16 lg:grid-cols-4">
+    {whyMoreDip.map((reason) => (
+      <div key={reason.image} className="flex flex-col items-center text-center">
+        <div
+          className="aspect-square w-[min(38vw,320px)] rounded-full bg-[#d9d9d9] bg-cover bg-center lg:w-full lg:max-w-[320px]"
+          style={{ backgroundImage: `url('${reason.image}')` }}
+          role="img"
+          aria-label={reason.alt}
+        />
         <p className="mt-6 text-[24px] font-bold leading-[normal] text-[#FFD208] lg:text-[32px]">
-          reason why
+          {reason.label}
         </p>
       </div>
     ))}

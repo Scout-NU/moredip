@@ -8,12 +8,6 @@ import { useEffect, useRef, type ReactNode } from "react";
 */
 export const CONVEYOR_SPEED_PX_PER_SECOND = 40;
 
-/*
-  Each track holds two identical copies of its content and animates
-  by 50% of its own width per loop. Wider content would therefore move
-  faster at the same duration, so the duration is computed from the
-  measured width to keep every conveyor at the same visible speed.
-*/
 export default function ConveyorTrack({
   className,
   children,

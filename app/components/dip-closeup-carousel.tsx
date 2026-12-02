@@ -3,9 +3,6 @@
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 
-/* ========================================
-   TYPES
-======================================== */
 
 export type CloseupDip = {
   name: string;
@@ -16,20 +13,12 @@ export type CloseupDip = {
   /* Callout text color */
   textColor: string;
   closeupImage: string;
+  /* Name shown under the tub */
+  carouselTitle: string;
+  /* Callout text, in calloutAngles order */
+  callouts: string[];
 };
 
-/* ========================================
-   DESKTOP CANVAS GEOMETRY
-======================================== */
-
-/*
-  The desktop layout is drawn on a fixed 1300 x 600 canvas that scales
-  as one unit. The circle, callout text and arrows all use these same
-  coordinates, so the arrows stay lined up at every screen size.
-
-  Each callout is placed by its angle around the circle. Every arrow
-  has the same length and stops the same distance from the circle.
-*/
 
 const CANVAS_WIDTH = 1300;
 const CANVAS_HEIGHT = 600;
@@ -60,11 +49,6 @@ const RESERVED_SCREEN_HEIGHT = "300px";
 /* How long each dip stays on screen before the carousel moves on */
 const AUTOPLAY_INTERVAL_MS = 5000;
 
-/* Angles in degrees: 0 is right, 90 is down, 180 is left */
-/*
-  Listed in reading order (upper left, upper right, lower left,
-  lower right) so phones show the callouts in the same order.
-*/
 const calloutAngles = [210, -30, 150, 30];
 
 const callouts = calloutAngles.map((angle) => {
@@ -93,9 +77,7 @@ const cqw = (units: number) => `${(units / CANVAS_WIDTH) * 100}cqw`;
 const percentX = (x: number) => `${(x / CANVAS_WIDTH) * 100}%`;
 const percentY = (y: number) => `${(y / CANVAS_HEIGHT) * 100}%`;
 
-/* ========================================
-   CALLOUT ARROWS
-======================================== */
+/* Callout Arrows */
 
 function CalloutArrows({ color }: { color: string }) {
   return (
@@ -144,9 +126,7 @@ function CalloutArrows({ color }: { color: string }) {
   );
 }
 
-/* ========================================
-   CALLOUT TEXT
-======================================== */
+/* Callout Text */
 
 function CalloutText({
   callout,
@@ -163,7 +143,7 @@ function CalloutText({
 
   return (
     <p
-      className="absolute z-30 font-bold leading-[1.1] transition-colors duration-500"
+      className="absolute z-30 font-bold leading-[1.1] transition-colors duration-500 [text-shadow:0_2px_4px_rgba(0,0,0,0.25)]"
       style={{
         left: percentX(anchorX),
         top: percentY(callout.tail.y),
@@ -181,9 +161,7 @@ function CalloutText({
   );
 }
 
-/* ========================================
-   CLOSEUP CIRCLE
-======================================== */
+/* Closeup Circle */
 
 function CloseupCircle({
   dip,
@@ -213,9 +191,7 @@ function CloseupCircle({
   );
 }
 
-/* ========================================
-   CAROUSEL CONTROLS
-======================================== */
+/* Carousel Controls */
 
 function ArrowButton({
   direction,
@@ -282,11 +258,11 @@ function CarouselControls({
 
       <div className="flex flex-col items-center gap-2">
         <p
-          className="min-w-[200px] text-center text-[20px] font-bold uppercase leading-tight sm:text-[24px]"
+          className="min-w-[200px] text-center text-[20px] font-bold uppercase leading-tight sm:text-[24px] [text-shadow:0_2px_4px_rgba(0,0,0,0.25)]"
           style={{ color: dip.textColor }}
           aria-live={announce ? "polite" : "off"}
         >
-          {dip.name}
+          {dip.carouselTitle}
         </p>
 
         <div className="flex gap-2">
@@ -312,17 +288,7 @@ function CarouselControls({
   );
 }
 
-/* ========================================
-   DIP CLOSEUP CAROUSEL
-======================================== */
-
-/* Order matches calloutAngles: upper left, upper right, lower left, lower right */
-const descriptions = [
-  "21g of protein",
-  "Women-owned",
-  "Made with Greek yogurt",
-  "Only 90 calories per serving",
-];
+/* Dip closeup carousel */
 
 export default function DipCloseupCarousel({
   dips,
@@ -335,7 +301,7 @@ export default function DipCloseupCarousel({
   const [reducedMotion, setReducedMotion] = useState(false);
   const dip = dips[index];
 
-  /* Respect the visitor's reduced motion setting */
+
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReducedMotion(query.matches);
@@ -424,7 +390,7 @@ export default function DipCloseupCarousel({
               key={i}
               callout={callout}
               color={dip.textColor}
-              text={descriptions[i]}
+              text={dip.callouts[i]}
             />
           ))}
 
@@ -448,13 +414,13 @@ export default function DipCloseupCarousel({
 
         {/* Descriptions */}
         <div className="grid w-full max-w-[700px] grid-cols-1 gap-6 sm:grid-cols-2">
-          {descriptions.map((description, i) => (
+          {dip.callouts.map((description, i) => (
             <div
               key={i}
               className="flex flex-col items-center gap-3 text-center"
             >
               <p
-                className="max-w-[300px] text-[28px] font-bold leading-tight transition-colors duration-500 sm:text-[34px]"
+                className="max-w-[300px] text-[28px] font-bold leading-tight transition-colors duration-500 sm:text-[34px] [text-shadow:0_2px_4px_rgba(0,0,0,0.25)]"
                 style={{ color: dip.textColor }}
               >
                 {description}

@@ -5,24 +5,51 @@ export const products = [
     slug: "spinach-artichoke",
     name: "Spinach Artichoke Dip",
     price: "$11.99",
-    image: "/images/tub-spinach-artichoke.png",
+    image: "/images/closeup-spinach-artichoke.png",
+    gallery: ["/images/closeup-spinach-artichoke-open.png"],
+    /* Panel colour behind the product photo, matches the dip's carousel slide */
+    imageBackground: "#80b51b",
     description: "Blurb about product",
+    protein: "7G of protein per serving.",
     reviewCount: 60,
+    nutritionFacts:
+      "SERVINGS: 3 per container, Size: 76g, Amount Per Serving: Calories 90, Total Fat 5g (6% DV), Sat. Fat 3.5g (18% DV), Trans Fat 0g, Cholest. 20mg (7% DV), Sodium 220mg (10% DV), Total Carb. 4g (1% DV), Fiber <1g (3% DV), Total Sugars 2g (Incl. 0g Added Sugars, 0% DV), Protein 7g, Vit. D 0mcg (0% DV), Calcium 10mg (0% DV), Iron 0.2mg (2% DV), Potas. 40mg (0% DV).",
+    ingredients:
+      "Cottage Cheese, Greek Yogurt, Cream Cheese, Spinach, Artichoke, Parmesan Cheese, Roasted Garlic, Contains 2% or Less of: Salt, Extra Virgin Olive Oil",
+    allergens: "Dairy",
+    mayContain: "May contain traces of sesame",
   },
   {
     slug: "hummus",
-    name: "Hummus Dip",
+    name: "Garlic-Roasted Hummus",
     price: "$11.99",
-    image: "/images/tub-hummus.png",
+    image: "/images/closeup-hummus.png",
+    gallery: ["/images/closeup-hummus-open.png"],
+    /* Same pink as the "Good times are better with MoreDip" heading */
+    imageBackground: "#d62050",
     description: "Blurb about product",
+    protein: "7G of protein per serving.",
     reviewCount: 72,
+    nutritionFacts:
+      "SERVINGS: 3 per container, Size: 76g, Amount Per Serving: Calories 120, Total Fat 6g (8% DV), Sat. Fat 1.5g (8% DV), Trans Fat 0g, Cholest. <5mg (1% DV), Sodium 150mg (7% DV), Total Carb. 11g (4% DV), Fiber 2g (7% DV), Total Sugars 1g (Incl. 0g Added Sugars, 0% DV), Protein 7g, Vit. D 0mcg (0% DV), Calcium 20mg (2% DV), Iron 0.2mg (2% DV), Potas. 50mg (2% DV).",
+    ingredients:
+      "Cottage Cheese, Chickpeas, Tahini, Roasted Garlic, Contains 2% or Less of: Salt, Extra Virgin Olive Oil",
+    allergens: "Dairy, Sesame",
   },
   {
     slug: "mexican-street-corn",
     name: "Mexican Street Style Corn Dip",
     price: "$11.99",
-    image: "/images/tub-mexican-corn.png",
+    image: "/images/closeup-mexican-corn.png",
+    gallery: ["/images/closeup-mexican-corn-open.png"],
+    imageBackground: "#f04423",
     description: "Blurb about product",
+    protein: "7G of protein per serving.",
     reviewCount: 45,
+    nutritionFacts:
+      "SERVINGS: 3 per container, Size: 76g, Amount Per Serving: Calories 120, Total Fat 6g (8% DV), Sat. Fat 1.5g (8% DV), Trans Fat 0g, Cholest. <5mg (1% DV), Sodium 150mg (7% DV), Total Carb. 11g (4% DV), Fiber 2g (7% DV), Total Sugars 1g (Incl. 0g Added Sugars, 0% DV), Protein 7g, Vit. D 0mcg (0% DV), Calcium 20mg (2% DV), Iron 0.2mg (2% DV), Potas. 50mg (2% DV).",
+    ingredients:
+      "Cottage Cheese, Chickpeas, Tahini, Roasted Garlic, Contains 2% or Less of: Salt, Extra Virgin Olive Oil",
+    allergens: "Dairy, Sesame",
   },
 ];

@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ConveyorTrack from "./components/conveyor-track";
 import DipCloseupCarousel from "./components/dip-closeup-carousel";
+// Uncomment along with the "Find us at..." conveyor below
+// import TextConveyor from "./components/text-conveyor";
 import { gallery } from "./data/gallery";
 
 /* ========================================
@@ -12,30 +14,54 @@ import { gallery } from "./data/gallery";
 const products = [
   {
     name: "Mexican Street Style Corn",
+    /* Title and callouts shown in the dip closeup carousel */
+    carouselTitle: "Mexican Style Street Corn",
+    callouts: [
+      "21g of protein",
+      "Woman-owned",
+      "Made with greek yogurt",
+      "Only 90 calories per serving",
+    ],
     shortName: "MEXICAN STREET STYLE CORN",
     background: "#f04423",
     border: "#125b91",
     textColor: "#ffdc00",
-    image: "/images/tub-mexican-corn.png",
-    closeupImage: "/images/tub-mexican-corn.png",
+    image: "/images/closeup-mexican-corn.png",
+    closeupImage: "/images/closeup-mexican-corn.png",
   },
   {
     name: "Spinach Artichoke",
+    /* Title and callouts shown in the dip closeup carousel */
+    carouselTitle: "Spinach Artichoke",
+    callouts: [
+      "21g of protein",
+      "Woman-owned",
+      "Made with cottage cheese + greek yogurt",
+      "Only 90 calories per serving",
+    ],
     shortName: "SPINACH ARTICHOKE",
     background: "#80b51b",
     border: "#24551d",
     textColor: "#d62050",
-    image: "/images/tub-spinach-artichoke.png",
-    closeupImage: "/images/tub-spinach-artichoke.png",
+    image: "/images/closeup-spinach-artichoke.png",
+    closeupImage: "/images/closeup-spinach-artichoke.png",
   },
   {
     name: "Hummus",
+    /* Title and callouts shown in the dip closeup carousel */
+    carouselTitle: "Garlic-Roasted Hummus",
+    callouts: [
+      "21g of protein",
+      "Woman-owned",
+      "Made with cottage cheese",
+      "Only 120 calories per serving",
+    ],
     shortName: "HUMMUS",
     background: "#ffd208",
     border: "#d62050",
     textColor: "#d62050",
-    image: "/images/tub-hummus.png",
-    closeupImage: "/images/tub-hummus.png",
+    image: "/images/closeup-hummus.png",
+    closeupImage: "/images/closeup-hummus.png",
   },
 ];
 
@@ -107,13 +133,27 @@ export default function Home() {
 
       <section
         id="home"
-        className="flex min-h-[460px] w-full items-center justify-center bg-[#d9d9d9] bg-cover bg-center md:aspect-[1728/936] md:min-h-0"
-        style={{
-          backgroundImage: "url('/images/homehero.png')",
-        }}
+        className="relative flex min-h-[460px] w-full items-center justify-start overflow-hidden bg-[#3274a9] md:h-[clamp(380px,37vw,542px)] md:min-h-0"
       >
-        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-          <h1 className="font-league text-[clamp(52px,6.6vw,124px)] font-normal uppercase leading-[1.08] text-[#fff6e6] [text-shadow:0_2px_14px_rgba(0,0,0,0.3)]">
+        {/*
+          The photo is only 1010px wide, so on desktop it is shown at (or
+          below) its real size on the right instead of being stretched across
+          the full width. Its left edge fades into the solid court-blue
+          background behind the text. On mobile it simply fills the hero.
+          If a higher-res photo comes in, swap the file and its width/height.
+        */}
+        <Image
+          src="/images/home-hero-pickleball.jpg"
+          alt=""
+          width={1010}
+          height={542}
+          priority
+          unoptimized
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center] md:left-auto md:right-0 md:w-auto md:max-w-none md:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
+        />
+
+        <div className="relative z-10 flex flex-col items-start justify-center px-6 py-12 text-left md:px-[3vw]">
+          <h1 className="font-league text-[clamp(40px,5vw,96px)] font-normal uppercase leading-[1.1] text-[#fff6e6] [text-shadow:0_2px_14px_rgba(0,0,0,0.3)]">
             Some things are worth
             <br />
             double-dipping for.
@@ -121,7 +161,7 @@ export default function Home() {
 
           <Link
             href="/products"
-            className="mt-[clamp(24px,3.2vw,60px)] inline-flex items-center justify-center bg-[#17a6de] px-[clamp(36px,4.8vw,88px)] py-[clamp(8px,1vw,18px)] text-[clamp(30px,3.6vw,66px)] font-bold uppercase leading-[1.2] text-[#ffda00] transition-all duration-200 hover:scale-105 hover:brightness-95 hover:shadow-[0_0_22px_6px_rgba(255,218,0,0.6)]"
+            className="mt-[clamp(20px,3vw,56px)] inline-flex items-center justify-center bg-[#17a6de] px-[clamp(32px,4.2vw,80px)] py-[clamp(8px,1vw,18px)] text-[clamp(26px,3vw,56px)] font-bold uppercase leading-[1.2] text-[#ffda00] transition-all duration-200 hover:scale-105 hover:brightness-95 hover:shadow-[0_0_22px_6px_rgba(255,218,0,0.6)]"
           >
             Yes please
           </Link>
@@ -140,6 +180,14 @@ export default function Home() {
       {/* SECTION 3: DIP CLOSEUP CAROUSEL */}
 
       <DipCloseupCarousel dips={products} />
+
+      {/* Optional conveyor strip, hidden for now. To show it, uncomment this
+          block and the TextConveyor import at the top of the file. */}
+      {/* <TextConveyor
+        text="FIND US AT..."
+        background="#d62050"
+        color="#ffd208"
+      /> */}
 
       {/* SECTION 4: SOCIAL GALLERY */}
 

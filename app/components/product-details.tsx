@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 
 type Product = {
@@ -9,21 +8,36 @@ type Product = {
   price: string;
   description: string;
   image: string;
+  /* Extra photos, stacked under the main one */
+  gallery?: string[];
+  /* Panel colour behind the product photo */
+  imageBackground?: string;
   rating?: number;
   reviewCount?: number;
   protein?: string;
-  macros?: string;
   ingredients?: string;
+  allergens?: string;
+  /* Cross-contact warning shown under "Contains:" */
+  mayContain?: string;
   nutritionFacts?: string;
 };
+
+const OPTIONS = ["8 oz", "2 pack"];
 
 export default function ProductDetail({
   product,
 }: {
   product: Product;
 }) {
-  const [selectedOption, setSelectedOption] = useState("8 oz");
-  const [openSections, setOpenSections] = useState<string[]>([]);
+  const photos = [product.image, ...(product.gallery ?? [])];
+
+  const [selectedOption, setSelectedOption] = useState(OPTIONS[0]);
+
+  /* Both dropdowns start open, as in the design */
+  const [openSections, setOpenSections] = useState<string[]>([
+    "Nutritional Facts",
+    "Ingredients",
+  ]);
 
   const toggleSection = (section: string) => {
     setOpenSections((current) =>
@@ -33,31 +47,64 @@ export default function ProductDetail({
     );
   };
 
-  const sections = [
-    { title: "Ingredients", content: product.ingredients },
+  const comingSoon = "Product information coming soon.";
+
+  const sections: { title: string; content: ReactNode }[] = [
     {
       title: "Nutritional Facts",
-      content: product.nutritionFacts,
+      content: product.nutritionFacts ? (
+        <p>
+          <strong>NUTRITION FACTS:</strong> {product.nutritionFacts}
+        </p>
+      ) : (
+        <p>{comingSoon}</p>
+      ),
+    },
+    {
+      title: "Ingredients",
+      content: product.ingredients ? (
+        <>
+          <p>{product.ingredients}</p>
+          {product.allergens && (
+            <p className="accordion-allergens">
+              <strong>Contains:</strong> {product.allergens}
+            </p>
+          )}
+          {product.mayContain && <p>{product.mayContain}</p>}
+        </>
+      ) : (
+        <p>{comingSoon}</p>
+      ),
     },
   ];
 
   return (
     <main className="product-detail-page">
       <section className="product-detail">
-        <div className="product-detail-image">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            priority
-            sizes="(max-width: 700px) 90vw, 50vw"
-            className="detail-image"
-          />
+        {/* Photos: each one gets its own square panel, stacked */}
+        <div className="product-detail-gallery">
+          {photos.map((photo, index) => (
+            <div
+              key={photo}
+              className="product-detail-image"
+              style={{ backgroundColor: product.imageBackground ?? "#ffd208" }}
+            >
+              <Image
+                src={photo}
+                alt={index === 0 ? product.name : `${product.name}, lid off`}
+                fill
+                priority={index === 0}
+                sizes="(max-width: 900px) 90vw, 45vw"
+                className="detail-image"
+              />
+            </div>
+          ))}
         </div>
 
+        {/* Details */}
         <div className="product-detail-info">
           <div className="product-rating">
-            <span>★★★★★</span>
+            <span aria-hidden="true">★★★★★</span>
             <small>({product.reviewCount ?? 45})</small>
           </div>
 
@@ -70,58 +117,59 @@ export default function ProductDetail({
           </p>
 
           <div className="product-options">
-            <button
+            {OPTIONS.map((option) => (
+              <button
+                key={option}
                 type="button"
-                className={selectedOption === "8 oz" ? "selected" : ""}
-                onClick={() => setSelectedOption("8 oz")}
-            >
-                8 oz
-            </button>
-
-            <button
-                type="button"
-                className={selectedOption === "2 Pack" ? "selected" : ""}
-                onClick={() => setSelectedOption("2 Pack")}
-            >
-                2 Pack
-            </button>
+                className={selectedOption === option ? "selected" : ""}
+                aria-pressed={selectedOption === option}
+                onClick={() => setSelectedOption(option)}
+              >
+                {option}
+              </button>
+            ))}
           </div>
 
           <button
+            type="button"
             className="add-to-cart"
             onClick={() => {
-                console.log("Add to cart:", {
-                    product: product.name,
-                    option: selectedOption,
-                });
+              console.log("Add to cart:", {
+                product: product.name,
+                option: selectedOption,
+              });
             }}
           >
             ADD TO CART
           </button>
-        </div>
-      </section>
 
-      <section className="product-accordions">
-        {sections.map((section) => (
-          <div className="accordion" key={section.title}>
-            <button
-              className="accordion-trigger"
-              onClick={() => toggleSection(section.title)}
-              aria-expanded={openSections.includes(section.title)}
-            >
-              <span>{section.title}</span>
-              <span className="accordion-icon">
-                {openSections.includes(section.title) ? "−" : "+"}
-              </span>
-            </button>
+          {/* Dropdowns */}
+          <div className="product-accordions">
+            {sections.map((section) => {
+              const open = openSections.includes(section.title);
 
-            {openSections.includes(section.title) && (
-              <div className="accordion-content">
-                {section.content || "Product information coming soon."}
-              </div>
-            )}
+              return (
+                <div className="accordion" key={section.title}>
+                  <button
+                    type="button"
+                    className="accordion-trigger"
+                    onClick={() => toggleSection(section.title)}
+                    aria-expanded={open}
+                  >
+                    <span>{section.title}</span>
+                    <span className="accordion-icon" aria-hidden="true">
+                      {open ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  {open && (
+                    <div className="accordion-content">{section.content}</div>
+                  )}
+                </div>
+              );
+            })}
           </div>
-        ))}
+        </div>
       </section>
     </main>
   );
