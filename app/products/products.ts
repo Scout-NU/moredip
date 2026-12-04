@@ -6,7 +6,10 @@ export const products = [
     name: "Spinach Artichoke Dip",
     price: "$11.99",
     image: "/images/closeup-spinach-artichoke.png",
-    gallery: ["/images/closeup-spinach-artichoke-open.png"],
+    gallery: [
+      "/images/closeup-spinach-artichoke-open.png",
+      "/images/side-spinach-artichoke.png",
+    ],
     /* Panel colour behind the product photo, matches the dip's carousel slide */
     imageBackground: "#80b51b",
     description: "Blurb about product",
@@ -24,7 +27,10 @@ export const products = [
     name: "Garlic-Roasted Hummus",
     price: "$11.99",
     image: "/images/closeup-hummus.png",
-    gallery: ["/images/closeup-hummus-open.png"],
+    gallery: [
+      "/images/closeup-hummus-open.png",
+      "/images/side-hummus.png",
+    ],
     /* Same pink as the "Good times are better with MoreDip" heading */
     imageBackground: "#d62050",
     description: "Blurb about product",
@@ -41,7 +47,10 @@ export const products = [
     name: "Mexican Street Style Corn Dip",
     price: "$11.99",
     image: "/images/closeup-mexican-corn.png",
-    gallery: ["/images/closeup-mexican-corn-open.png"],
+    gallery: [
+      "/images/closeup-mexican-corn-open.png",
+      "/images/side-mexican-corn.png",
+    ],
     imageBackground: "#f04423",
     description: "Blurb about product",
     protein: "7G of protein per serving.",

@@ -31,6 +31,11 @@ export default function ProductDetail({
 }) {
   const photos = [product.image, ...(product.gallery ?? [])];
 
+  const [activePhoto, setActivePhoto] = useState(0);
+
+  const photoAlt = (index: number) =>
+    index === 0 ? product.name : `${product.name}, photo ${index + 1}`;
+
   const [selectedOption, setSelectedOption] = useState(OPTIONS[0]);
 
   /* Both dropdowns start open, as in the design */
@@ -81,24 +86,41 @@ export default function ProductDetail({
   return (
     <main className="product-detail-page">
       <section className="product-detail">
-        {/* Photos: each one gets its own square panel, stacked */}
+        {/* Photos: one large photo, with the rest as clickable thumbnails */}
         <div className="product-detail-gallery">
-          {photos.map((photo, index) => (
-            <div
-              key={photo}
-              className="product-detail-image"
-              style={{ backgroundColor: product.imageBackground ?? "#ffd208" }}
-            >
-              <Image
-                src={photo}
-                alt={index === 0 ? product.name : `${product.name}, lid off`}
-                fill
-                priority={index === 0}
-                sizes="(max-width: 900px) 90vw, 45vw"
-                className="detail-image"
-              />
+          <div className="product-detail-image">
+            <Image
+              src={photos[activePhoto]}
+              alt={photoAlt(activePhoto)}
+              fill
+              priority
+              sizes="(max-width: 900px) 80vw, 35vw"
+              className="detail-image"
+            />
+          </div>
+
+          {photos.length > 1 && (
+            <div className="product-thumbnails">
+              {photos.map((photo, index) => (
+                <button
+                  key={photo}
+                  type="button"
+                  className={`product-thumbnail${index === activePhoto ? " active" : ""}`}
+                  aria-label={`Show ${photoAlt(index)}`}
+                  aria-pressed={index === activePhoto}
+                  onClick={() => setActivePhoto(index)}
+                >
+                  <Image
+                    src={photo}
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) 25vw, 12vw"
+                    className="detail-thumbnail-image"
+                  />
+                </button>
+              ))}
             </div>
-          ))}
+          )}
         </div>
 
         {/* Details */}
