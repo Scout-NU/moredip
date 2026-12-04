@@ -7,14 +7,14 @@ export default function WaitlistPage() {
     <section
       className="relative flex min-h-[560px] w-full items-center justify-center overflow-hidden bg-[#d9d9d9] bg-cover px-6 py-16 md:min-h-[clamp(600px,52vw,820px)]"
       style={{
-        backgroundImage: "url('/images/waitlisthero.png')",
-        /* Keeps the three tubs in frame and crops the photo's bottom edge */
-        backgroundPosition: "center 30%",
+        /* Cropped to the tubs, leaving out most of the people around them */
+        backgroundImage: "url('/images/waitlist-tubs.jpg')",
+        backgroundPosition: "center 25%",
       }}
       aria-labelledby="waitlist-heading"
     >
-      {/* Light wash so the heading and form stand out from the photo */}
-      <div className="absolute inset-0 bg-white/25" aria-hidden="true" />
+      {/* Dark overlay so the heading and form stand out from the photo */}
+      <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
 
       <div className="relative w-full min-w-0 max-w-[630px]">
         <h1

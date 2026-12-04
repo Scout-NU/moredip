@@ -272,7 +272,8 @@ img {
 .products-section {
   width: 100%;
   padding: 5% 5%;
-  background: #ffd208;
+  /* Same blue as the home page dip conveyor */
+  background: #17a6de;
 }
 
 .product-grid {
@@ -829,7 +830,8 @@ footer {
   .products-section {
   width: 100%;
   padding: 5% 5%;
-  background: #ffd208;
+  /* Same blue as the home page dip conveyor */
+  background: #17a6de;
 }
 
   .product-grid {

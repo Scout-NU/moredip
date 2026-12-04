@@ -65,11 +65,11 @@ export default function Home() {
       </section>
 
       {/* Conveyor strip */}
-    {/* <TextConveyor
+    <TextConveyor
       text="BIG DIP ENERGY."
       background="#F94513"
       color="#FFD208"
-    /> */}
+    />
 
     {/* Why MoreDip */}
 <section className="w-full bg-[#d62050] px-8 py-16 sm:px-12 lg:px-16 lg:py-24">
@@ -95,11 +95,11 @@ export default function Home() {
 </section>
 
     {/* Conveyor strip */}
-    <TextConveyor
+    {/* <TextConveyor
       text="MORE TO DIP INTO."
       background="#FFD208"
       color="#17A6DE"
-    />
+    /> */}
 
       </div>
     );
