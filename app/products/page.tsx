@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProductCardPrice } from "../components/cart-drawer";
 import Testimonials from "../components/testimonials";
 import { products } from "../products/products";
 
@@ -36,7 +37,7 @@ export default function Home() {
               </div>
 
               <h2>{product.name}</h2>
-              <p className="product-price">{product.price}</p>
+              <ProductCardPrice variant={product.variants[0]} />
             </Link>
           ))}
         </div>

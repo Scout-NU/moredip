@@ -98,7 +98,8 @@ img {
 }
 
 .nav-left a,
-.nav-right a {
+.nav-right a,
+.nav-right button {
   color: var(--foreground);
   font-family: var(--font-barlow-condensed), sans-serif;
   font-size: 150%;
@@ -111,7 +112,8 @@ img {
 }
 
 .nav-left a:hover,
-.nav-right a:hover {
+.nav-right a:hover,
+.nav-right button:hover {
   opacity: 0.6;
 }
 
@@ -778,7 +780,8 @@ footer {
   }
 
   .nav-left a,
-  .nav-right a {
+  .nav-right a,
+  .nav-right button {
     font-size: 18px;
   }
 
@@ -833,7 +836,8 @@ footer {
   }
 
   .nav-left a,
-  .nav-right a {
+  .nav-right a,
+  .nav-right button {
     font-size: 12px;
     letter-spacing: 0;
     white-space: normal;

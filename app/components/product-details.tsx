@@ -2,10 +2,12 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import { formatPrice, useCart } from "./cart-drawer";
+import type { ShopifyVariant } from "../products/products";
 
 type Product = {
   name: string;
-  price: string;
+  variants: readonly [ShopifyVariant, ...ShopifyVariant[]];
   description: string;
   image: string;
   /* Extra photos, stacked under the main one */
@@ -22,13 +24,12 @@ type Product = {
   nutritionFacts?: string;
 };
 
-const OPTIONS = ["8 oz", "2 pack"];
-
 export default function ProductDetail({
   product,
 }: {
   product: Product;
 }) {
+  const { addToCart, priceFor } = useCart();
   const photos = [product.image, ...(product.gallery ?? [])];
 
   const [activePhoto, setActivePhoto] = useState(0);
@@ -36,7 +37,8 @@ export default function ProductDetail({
   const photoAlt = (index: number) =>
     index === 0 ? product.name : `${product.name}, photo ${index + 1}`;
 
-  const [selectedOption, setSelectedOption] = useState(OPTIONS[0]);
+  const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0].id);
+  const selectedVariant = product.variants.find((variant) => variant.id === selectedVariantId) ?? product.variants[0];
 
   /* Both dropdowns start open, as in the design */
   const [openSections, setOpenSections] = useState<string[]>([
@@ -132,20 +134,20 @@ export default function ProductDetail({
 
           <h1>{product.name}</h1>
 
-          <p className="detail-price">{product.price}</p>
+          <p className="detail-price">{formatPrice(priceFor(selectedVariant))}</p>
 
           <p className="detail-description">
             {product.protein ?? product.description}
           </p>
 
           <div className="product-options">
-            {OPTIONS.map((option) => (
+            {product.variants.map(({ id, option }) => (
               <button
-                key={option}
+                key={id}
                 type="button"
-                className={selectedOption === option ? "selected" : ""}
-                aria-pressed={selectedOption === option}
-                onClick={() => setSelectedOption(option)}
+                className={selectedVariant.id === id ? "selected" : ""}
+                aria-pressed={selectedVariant.id === id}
+                onClick={() => setSelectedVariantId(id)}
               >
                 {option}
               </button>
@@ -155,12 +157,7 @@ export default function ProductDetail({
           <button
             type="button"
             className="add-to-cart"
-            onClick={() => {
-              console.log("Add to cart:", {
-                product: product.name,
-                option: selectedOption,
-              });
-            }}
+            onClick={() => addToCart(selectedVariant.id)}
           >
             ADD TO CART
           </button>

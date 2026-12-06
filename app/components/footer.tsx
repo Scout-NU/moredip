@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import { CartButton } from "./cart-drawer";
 import { gallery } from "../data/gallery";
 
 const primaryLinks = [
@@ -19,14 +20,12 @@ const primaryHrefs = [
 ];
 
 const secondaryLinks = [
-  "Cart",
   "Wholesale",
   "Instagram",
   "TikTok",
 ];
 
 const secondaryHrefs = [
-  "/#cart",
   "/wholesale",
   "https://www.instagram.com/eatmoredip/",
   "https://www.tiktok.com/@eatmoredip"
@@ -64,6 +63,9 @@ export default function Footer() {
             {/* Secondary links */}
             <nav aria-label="Secondary footer navigation">
               <ul className="space-y-2 lg:space-y-0">
+                <li>
+                  <CartButton className="cursor-pointer text-[20px] font-normal leading-[1.45] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-[30px]" />
+                </li>
                 {secondaryLinks.map((label, index) => {
                   const href = secondaryHrefs[index];
                   const isExternal = href.startsWith("http");

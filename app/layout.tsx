@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Barlow_Condensed, League_Gothic } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
+import { CartButton, CartProvider } from "./components/cart-drawer";
+import { products } from "./products/products";
+import { getShopifyStoreDomain } from "@/lib/shopify-store-domain";
 import Footer from "./components/footer";
 import ConveyorTrack from "./components/conveyor-track";
 import "./globals.css";
@@ -39,62 +42,71 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const shopifyDomain = getShopifyStoreDomain();
+  const cartProducts = products.flatMap((product) => product.variants.map((variant) => ({
+    ...variant,
+    name: product.name,
+    image: product.image,
+  })));
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${leagueGothic.variable} h-full antialiased`}
     >
       <body className="flex min-h-screen w-full min-w-0 flex-col overflow-x-clip">
-        <header className="site-header">
-          {/* Left navigation */}
-          <nav className="nav-left" aria-label="Left navigation">
-            <Link href="/products">Products</Link>
-            <Link href="/waitlist">Join the Waitlist</Link>
-          </nav>
+        <CartProvider shopifyDomain={shopifyDomain} products={cartProducts}>
+          <header className="site-header">
+            {/* Left navigation */}
+            <nav className="nav-left" aria-label="Left navigation">
+              <Link href="/products">Products</Link>
+              <Link href="/waitlist">Join the Waitlist</Link>
+            </nav>
 
-          {/* Center logo */}
-          <Link href="/" className="site-logo">
-            <Image
-              src="/images/MOREDIPLogoColors-07.png"
-              alt="MoreDip"
-              width={180}
-              height={70}
-              priority
-              className="logo-image"
-            />
-          </Link>
+            {/* Center logo */}
+            <Link href="/" className="site-logo">
+              <Image
+                src="/images/MOREDIPLogoColors-07.png"
+                alt="MoreDip"
+                width={180}
+                height={70}
+                priority
+                className="logo-image"
+              />
+            </Link>
 
-          {/* Right navigation */}
-          <nav className="nav-right" aria-label="Right navigation">
-            <Link href="/about">About</Link>
-            <Link href="/#cart">Cart</Link>
-          </nav>
+            {/* Right navigation */}
+            <nav className="nav-right" aria-label="Right navigation">
+              <Link href="/about">About</Link>
+              <CartButton className="cursor-pointer" />
+            </nav>
 
-          {/* Announcement bar */}
-          <div className="announcement-bar">
-            <ConveyorTrack className="announcement-track">
-              {[0, 1].map((group) => (
-                <div
-                  className="announcement-group"
-                  key={group}
-                  aria-hidden={group === 1}
-                >
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <span key={i}>
-                      21G OF PROTEIN PER SERVING.
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </ConveyorTrack>
-          </div>
-        </header>
+            {/* Announcement bar */}
+            <div className="announcement-bar">
+              <ConveyorTrack className="announcement-track">
+                {[0, 1].map((group) => (
+                  <div
+                    className="announcement-group"
+                    key={group}
+                    aria-hidden={group === 1}
+                  >
+                    {Array.from({ length: 12 }).map((_, i) => (
+                      <span key={i}>
+                        21G OF PROTEIN PER SERVING.
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </ConveyorTrack>
+            </div>
+          </header>
 
-        <main className="w-full min-w-0 flex-1">
-          {children}
-        </main>
+          <main className="w-full min-w-0 flex-1">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );
