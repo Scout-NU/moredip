@@ -1,21 +1,32 @@
 "use client";
 
-import { useState, type SubmitEvent } from "react";
+import type { SubmitEvent } from "react";
 
 const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground";
 const fieldClass = `block w-full min-w-0 rounded-none border-2 border-[#f71953] bg-transparent px-5 text-[26px] leading-[1.2] text-foreground placeholder:text-[#eb1750] placeholder:opacity-100 sm:px-6 sm:text-[28px] ${focusClass}`;
+const recipient = "hello@eatmoredip.com";
+const subject = "MoreDip wholesale inquiry";
 const inputClass = `${fieldClass} h-[66px]`;
 
 export default function WholesaleForm() {
-  const [message, setMessage] = useState("");
-
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage("Online inquiries are not available yet. Please email hello@eatmoredip.com to get in touch.");
+    const data = new FormData(event.currentTarget);
+    const body = [
+      `Company name: ${data.get("companyName")}`,
+      `Full name: ${data.get("fullName")}`,
+      `Email: ${data.get("email")}`,
+      `Instagram or website: ${data.get("url")}`,
+      "",
+      String(data.get("message") ?? "").replace(/\r?\n/g, "\r\n"),
+    ].join("\r\n");
+
+    const draftUrl = `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(recipient)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(draftUrl, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <form onSubmit={submit} aria-label="Wholesale inquiry" className="min-w-0">
+    <form method="post" onSubmit={submit} aria-label="Wholesale inquiry" className="min-w-0">
       <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
         <legend className="sr-only">Wholesale inquiry details</legend>
         <label htmlFor="wholesale-company" className="sr-only">Company name (required)</label>
@@ -33,11 +44,10 @@ export default function WholesaleForm() {
         <label htmlFor="wholesale-message" className="sr-only">Tell us about yourself</label>
         <textarea id="wholesale-message" name="message" placeholder="Tell us about yourself!" rows={5} maxLength={3000} className={`${fieldClass} min-h-[186px] resize-y py-5`} />
 
-        <button type="submit" aria-describedby="wholesale-result" className={`font-league min-h-11 w-full cursor-pointer bg-foreground px-5 py-1 text-[28px] leading-none text-[#fff4de] hover:bg-[#b81742] ${focusClass}`}>
+        <button type="submit" className={`font-league min-h-11 w-full cursor-pointer bg-foreground px-5 py-0.5 text-[clamp(20px,2vw,26px)] min-[900px]:min-h-[clamp(30px,3vw,40px)] leading-none text-[#fff4de] hover:bg-[#b81742] ${focusClass}`}>
           Submit
         </button>
       </fieldset>
-      <p id="wholesale-result" role="status" aria-live="polite" className="mt-3 text-lg leading-snug empty:hidden">{message}</p>
     </form>
   );
 }
