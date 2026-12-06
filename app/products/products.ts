@@ -1,10 +1,17 @@
-import { revalidatePath } from "next/cache";
+export type ShopifyVariant = {
+  id: string;
+  option: string;
+  unitPrice: number;
+};
 
 export const products = [
   {
     slug: "spinach-artichoke",
     name: "Spinach Artichoke Dip",
-    price: "$11.99",
+    variants: [
+      { id: "46784906887365", option: "8 oz", unitPrice: 1199 },
+      { id: "46784906920133", option: "2 pack", unitPrice: 2299 },
+    ] as const satisfies readonly [ShopifyVariant, ...ShopifyVariant[]],
     image: "/images/closeup-spinach-artichoke.png",
     gallery: [
       "/images/closeup-spinach-artichoke-open.png",
@@ -25,7 +32,10 @@ export const products = [
   {
     slug: "hummus",
     name: "Garlic-Roasted Hummus",
-    price: "$11.99",
+    variants: [
+      { id: "46784906068165", option: "8 oz", unitPrice: 1199 },
+      { id: "46784906100933", option: "2 pack", unitPrice: 2199 },
+    ] as const satisfies readonly [ShopifyVariant, ...ShopifyVariant[]],
     image: "/images/closeup-hummus.png",
     gallery: [
       "/images/closeup-hummus-open.png",
@@ -45,7 +55,10 @@ export const products = [
   {
     slug: "mexican-street-corn",
     name: "Mexican Street Style Corn Dip",
-    price: "$11.99",
+    variants: [
+      { id: "46784910852293", option: "8 oz", unitPrice: 1199 },
+      { id: "46784910885061", option: "2 pack", unitPrice: 2299 },
+    ] as const satisfies readonly [ShopifyVariant, ...ShopifyVariant[]],
     image: "/images/closeup-mexican-corn.png",
     gallery: [
       "/images/closeup-mexican-corn-open.png",
