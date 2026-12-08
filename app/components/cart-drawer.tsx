@@ -5,6 +5,7 @@ import "./cart-drawer.css";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { ShopifyVariant } from "../products/products";
 import { parseCart, readCart, readServerCart, subscribeToCart, writeCart, type CartLine } from "./cart-storage";
+import FulfillmentFinder from "../map/fulfillment-finder";
 
 type CartProduct = ShopifyVariant & { name: string; image: string };
 
@@ -165,6 +166,8 @@ export function CartProvider({ children, shopifyDomain, products }: {
               })}
             </ul>
           )}
+          
+          {items.length > 0 && <FulfillmentFinder />}
 
           <footer className="cart-drawer-summary">
             <p className="cart-drawer-total" aria-live="polite"><span>Estimated Total</span><span>{formatPrice(total)}</span></p>

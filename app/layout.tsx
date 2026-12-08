@@ -9,6 +9,7 @@ import { getShopifyStoreDomain } from "@/lib/shopify-store-domain";
 import Footer from "./components/footer";
 import ConveyorTrack from "./components/conveyor-track";
 import "./globals.css";
+import "leaflet/dist/leaflet.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
