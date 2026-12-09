@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Barlow_Condensed, League_Gothic } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
+import MobileMenu from "./components/mobile-menu";
 import { CartButton, CartProvider } from "./components/cart-drawer";
 import { products } from "./products/products";
 import { getShopifyStoreDomain } from "@/lib/shopify-store-domain";
@@ -59,8 +60,9 @@ export default function RootLayout({
           <header className="site-header">
             {/* Left navigation */}
             <nav className="nav-left" aria-label="Left navigation">
-              <Link href="/products">Products</Link>
-              <Link href="/waitlist">Join the Waitlist</Link>
+              <MobileMenu />
+              <Link href="/products" className="desktop-only">Products</Link>
+              <Link href="/waitlist" className="desktop-only">Join the Waitlist</Link>
             </nav>
 
             {/* Center logo */}
@@ -77,7 +79,7 @@ export default function RootLayout({
 
             {/* Right navigation */}
             <nav className="nav-right" aria-label="Right navigation">
-              <Link href="/about">About</Link>
+              <Link href="/about" className="desktop-only">About</Link>
               <CartButton className="cursor-pointer" />
             </nav>
 

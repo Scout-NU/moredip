@@ -836,8 +836,7 @@ footer {
   }
 
   .nav-left a,
-  .nav-right a,
-  .nav-right button {
+  .nav-right a {
     font-size: 12px;
     letter-spacing: 0;
     white-space: normal;
@@ -909,12 +908,39 @@ footer {
 }
 
 /* ========================================
-   12. ACCESSIBILITY
+   13. ACCESSIBILITY
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .announcement-track,
   .home-products-track {
     animation: none;
+  }
+}
+
+/* ========================================
+   12. MOBILE MENU
+======================================== */
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .desktop-only {
+    display: none;
   }
 }

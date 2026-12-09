@@ -25,9 +25,44 @@ export function useCart() {
   return cart;
 }
 
-export function CartButton({ className }: { className?: string }) {
+export function CartButton({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: ReactNode;
+}) {
   const { openCart } = useCart();
-  return <button type="button" aria-haspopup="dialog" className={className} onClick={openCart}>Cart</button>;
+
+  // Text version (used in the footer)
+  if (children) {
+    return (
+      <button type="button" aria-haspopup="dialog" className={className} onClick={openCart}>
+        {children}
+      </button>
+    );
+  }
+
+  // Icon version (used in the header)
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      aria-label="Cart"
+      className={`inline-flex h-11 w-11 items-center justify-center ${className ?? ""}`}
+      onClick={openCart}
+    >
+      <svg width="28" height="27" viewBox="0 0 31 30" fill="none" aria-hidden="true">
+        <path
+          d="M1.75 1.75H6.65909L9.94818 18.3281C10.0604 18.8981 10.3678 19.4101 10.8165 19.7746C11.2653 20.139 11.8268 20.3326 12.4027 20.3214H24.3318C24.9078 20.3326 25.4693 20.139 25.918 19.7746C26.3667 19.4101 26.6741 18.8981 26.7864 18.3281L28.75 7.94048H7.88636M12.7955 26.5119C12.7955 27.1957 12.246 27.75 11.5682 27.75C10.8904 27.75 10.3409 27.1957 10.3409 26.5119C10.3409 25.8281 10.8904 25.2738 11.5682 25.2738C12.246 25.2738 12.7955 25.8281 12.7955 26.5119ZM26.2955 26.5119C26.2955 27.1957 25.746 27.75 25.0682 27.75C24.3904 27.75 23.8409 27.1957 23.8409 26.5119C23.8409 25.8281 24.3904 25.2738 25.0682 25.2738C25.746 25.2738 26.2955 25.8281 26.2955 26.5119Z"
+          stroke="currentColor"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+  );
 }
 
 export function ProductCardPrice({ variant }: { variant: ShopifyVariant }) {

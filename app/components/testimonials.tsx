@@ -16,6 +16,8 @@ type Review =
       name: string;
     };
 
+type QuoteReview = Extract<Review, { quote: string }>;
+
 const reviews: Review[] = [
   {
     type: "quote orange",
@@ -49,7 +51,39 @@ const reviews: Review[] = [
   },
 ];
 
-export default function Testimonials() {
+/* The one review shown on mobile when singleOnMobile is on */
+const featuredReview = reviews.find(
+  (review): review is QuoteReview =>
+    review.type !== "photo" && review.name === "Grace C."
+);
+
+function QuoteContent({
+  review,
+  large = false,
+}: {
+  review: QuoteReview;
+  /* Bigger quote, stars and name (the single mobile card) */
+  large?: boolean;
+}) {
+  return (
+    <>
+      <p className={`review-quote ${large ? "text-[38px]! leading-[1.15]!" : ""}`}>
+        “{review.quote}”
+      </p>
+      <div className="review-attribution">
+        <div className={`review-stars ${large ? "text-[44px]!" : ""}`}>★ ★ ★ ★ ★</div>
+        <p className={`review-name ${large ? "text-[30px]!" : ""}`}>{review.name}</p>
+      </div>
+    </>
+  );
+}
+
+export default function Testimonials({
+  singleOnMobile = false,
+}: {
+  /* On mobile, show only the featured review on a pink background */
+  singleOnMobile?: boolean;
+}) {
   const windowRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -116,48 +150,56 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="testimonials-section">
+    <section
+      className={`testimonials-section ${singleOnMobile ? "testimonials-section--single" : ""}`}
+    >
       <h2 className="testimonials-title">
         It’s Okay To Double Dip
       </h2>
 
-      <div
-        className="testimonials-window"
-        ref={windowRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-      >
-        <div className="testimonials-track" ref={trackRef}>
-          {[0, 1, 2].map((group) => (
-            <div className="testimonials-group" key={group}>
-              {reviews.map((review, index) => (
-                <article
-                  className={`review-card ${review.type}`}
-                  key={`${group}-${index}`}
-                >
-                  {review.type === "photo" ? (
-                    <Image
-                      src={review.image}
-                      alt={review.alt}
-                      fill
-                      sizes="(max-width: 600px) 70vw, 20vw"
-                      className="review-image"
-                    />
-                  ) : (
-                    <>
-                      <p className="review-quote">
-                        “{review.quote}”
-                      </p>
-                      <div className="review-attribution">
-                        <div className="review-stars">★ ★ ★ ★ ★</div>
-                        <p className="review-name">{review.name}</p>
-                      </div>
-                    </>
-                  )}
-                </article>
-              ))}
-            </div>
-          ))}
+      {/* Mobile: one featured review */}
+      {singleOnMobile && featuredReview && (
+        <div className="w-full md:hidden">
+          <article
+            className={`review-card ${featuredReview.type} m-0! h-auto! min-h-[520px]! w-full! rounded-none! px-6! pb-40! pt-16!`}
+          >
+            <QuoteContent review={featuredReview} large />
+          </article>
+        </div>
+      )}
+
+      {/* Scrolling reviews (hidden on mobile when singleOnMobile is on) */}
+      <div className={singleOnMobile ? "hidden md:block" : undefined}>
+        <div
+          className="testimonials-window"
+          ref={windowRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+        >
+          <div className="testimonials-track" ref={trackRef}>
+            {[0, 1, 2].map((group) => (
+              <div className="testimonials-group" key={group}>
+                {reviews.map((review, index) => (
+                  <article
+                    className={`review-card ${review.type}`}
+                    key={`${group}-${index}`}
+                  >
+                    {review.type === "photo" ? (
+                      <Image
+                        src={review.image}
+                        alt={review.alt}
+                        fill
+                        sizes="(max-width: 600px) 70vw, 20vw"
+                        className="review-image"
+                      />
+                    ) : (
+                      <QuoteContent review={review} />
+                    )}
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
