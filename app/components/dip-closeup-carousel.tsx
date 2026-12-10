@@ -262,7 +262,7 @@ function CloseupCircle({
 }) {
   return (
     <div
-      className="absolute z-10 aspect-square overflow-hidden rounded-full shadow-[0_14px_30px_rgba(0,0,0,0.3)]"
+      className="absolute z-10 aspect-square overflow-hidden rounded-full"
       style={{
         left: percentX(layout, layout.circleX - layout.circleRadius),
         top: percentY(layout, layout.circleY - layout.circleRadius),

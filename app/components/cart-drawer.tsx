@@ -86,6 +86,8 @@ export function CartProvider({ children, shopifyDomain, products }: {
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [prices, setPrices] = useState<Record<string, number>>({});
+  // Whether the shopper's ZIP passed the Boston check (see BOSTON ZIP CODE CHECK below)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used once the ZIP check is turned back on
   const [zipEligible, setZipEligible] = useState(false);
   const catalog = useMemo(() => new Map(products.map((product) => [product.id, product])), [products]);
   const knownIds = useMemo(() => new Set(catalog.keys()), [catalog]);
@@ -153,7 +155,15 @@ export function CartProvider({ children, shopifyDomain, products }: {
 
   const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
 
-  const checkoutUrl = shopifyDomain && items.length && zipEligible
+  /* ---------- BOSTON ZIP CODE CHECK (turned off for now) ----------
+     To only allow checkout once the shopper has entered a ZIP code in the
+     Boston delivery area, uncomment the line below and delete the
+     "const zipCheckPassed = true;" line under it. Then also uncomment the
+     "Enter a ZIP code..." message further down in this file. */
+  // const zipCheckPassed = zipEligible;
+  const zipCheckPassed = true;
+
+  const checkoutUrl = shopifyDomain && items.length && zipCheckPassed
     ? `https://${shopifyDomain}/cart/${items.map(({ id, quantity }) => `${id}:${quantity}`).join(",")}`
     : null;
 
@@ -225,8 +235,9 @@ export function CartProvider({ children, shopifyDomain, products }: {
             ) : (
               <button type="button" className="cart-drawer-primary" disabled>Check Out</button>
             )}
-            {items.length > 0 && !zipEligible && <p role="status">Enter a ZIP code in our Boston delivery area to check out.</p>}
-            {items.length > 0 && zipEligible && !shopifyDomain && <p role="status">Checkout is currently unavailable.</p>}
+            {/* BOSTON ZIP CODE CHECK: uncomment along with zipCheckPassed above */}
+            {/* {items.length > 0 && !zipCheckPassed && <p role="status">Enter a ZIP code in our Boston delivery area to check out.</p>} */}
+            {items.length > 0 && zipCheckPassed && !shopifyDomain && <p role="status">Checkout is currently unavailable.</p>}
           </footer>
         </div>
       </dialog>
