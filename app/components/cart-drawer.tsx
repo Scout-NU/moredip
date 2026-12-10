@@ -12,6 +12,7 @@ type CartProduct = ShopifyVariant & { name: string; image: string };
 const CartContext = createContext<{
   addToCart: (id: string) => void;
   openCart: () => void;
+  itemCount: number;
   priceFor: (variant: ShopifyVariant) => number;
 } | null>(null);
 
@@ -29,11 +30,13 @@ export function useCart() {
 export function CartButton({
   className,
   children,
+  showCount = false,
 }: {
   className?: string;
   children?: ReactNode;
+  showCount?: boolean;
 }) {
-  const { openCart } = useCart();
+  const { openCart, itemCount } = useCart();
 
   // Text version (used in the footer)
   if (children) {
@@ -44,13 +47,15 @@ export function CartButton({
     );
   }
 
-  // Icon version (used in the header)
+  const count = showCount && itemCount > 0 ? itemCount : 0;
+
+  // Icon version (used in the header), with an item count badge
   return (
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label="Cart"
-      className={`inline-flex h-11 w-11 items-center justify-center ${className ?? ""}`}
+      aria-label={count ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}
+      className={`cart-button inline-flex h-11 w-11 items-center justify-center ${className ?? ""}`}
       onClick={openCart}
     >
       <svg width="28" height="27" viewBox="0 0 31 30" fill="none" aria-hidden="true">
@@ -62,6 +67,9 @@ export function CartButton({
           strokeLinejoin="round"
         />
       </svg>
+      {count > 0 && (
+        <span className="cart-count" aria-hidden="true">{count > 99 ? "99+" : count}</span>
+      )}
     </button>
   );
 }
@@ -78,6 +86,7 @@ export function CartProvider({ children, shopifyDomain, products }: {
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [prices, setPrices] = useState<Record<string, number>>({});
+  const [zipEligible, setZipEligible] = useState(false);
   const catalog = useMemo(() => new Map(products.map((product) => [product.id, product])), [products]);
   const knownIds = useMemo(() => new Set(catalog.keys()), [catalog]);
   const storedCart = useSyncExternalStore(subscribeToCart, readCart, readServerCart);
@@ -133,19 +142,23 @@ export function CartProvider({ children, shopifyDomain, products }: {
   }
 
   function changeQuantity(id: string, delta: number) {
-    updateCart((current) => current.map((line) =>
-      line.id === id ? { ...line, quantity: Math.max(1, line.quantity + delta) } : line,
-    ));
+    // Going below 1 removes the item from the cart entirely
+    updateCart((current) => current
+      .map((line) => line.id === id ? { ...line, quantity: line.quantity + delta } : line)
+      .filter((line) => line.quantity > 0),
+    );
   }
+
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
 
-  const checkoutUrl = shopifyDomain && items.length
+  const checkoutUrl = shopifyDomain && items.length && zipEligible
     ? `https://${shopifyDomain}/cart/${items.map(({ id, quantity }) => `${id}:${quantity}`).join(",")}`
     : null;
 
   return (
-    <CartContext value={{ addToCart, openCart, priceFor }}>
+    <CartContext value={{ addToCart, openCart, itemCount, priceFor }}>
       {children}
       <dialog
         ref={dialogRef}
@@ -184,7 +197,7 @@ export function CartProvider({ children, shopifyDomain, products }: {
                       <p>Style: {item.option}</p>
                       <div className="cart-drawer-actions">
                         <div className="cart-drawer-quantity">
-                          <button type="button" aria-label={`Decrease quantity for ${label}`} disabled={item.quantity === 1} onClick={() => changeQuantity(key, -1)}>−</button>
+                          <button type="button" aria-label={item.quantity === 1 ? `Remove ${label}` : `Decrease quantity for ${label}`} onClick={() => changeQuantity(key, -1)}>−</button>
                           <span aria-label={`Quantity: ${item.quantity}`}>{item.quantity}</span>
                           <button type="button" aria-label={`Increase quantity for ${label}`} onClick={() => changeQuantity(key, 1)}>+</button>
                         </div>
@@ -202,7 +215,7 @@ export function CartProvider({ children, shopifyDomain, products }: {
             </ul>
           )}
           
-          {items.length > 0 && <FulfillmentFinder />}
+          {items.length > 0 && <FulfillmentFinder onCheckoutEligibleChange={setZipEligible} />}
 
           <footer className="cart-drawer-summary">
             <p className="cart-drawer-total" aria-live="polite"><span>Estimated Total</span><span>{formatPrice(total)}</span></p>
@@ -212,7 +225,8 @@ export function CartProvider({ children, shopifyDomain, products }: {
             ) : (
               <button type="button" className="cart-drawer-primary" disabled>Check Out</button>
             )}
-            {items.length > 0 && !shopifyDomain && <p role="status">Checkout is currently unavailable.</p>}
+            {items.length > 0 && !zipEligible && <p role="status">Enter a ZIP code in our Boston delivery area to check out.</p>}
+            {items.length > 0 && zipEligible && !shopifyDomain && <p role="status">Checkout is currently unavailable.</p>}
           </footer>
         </div>
       </dialog>

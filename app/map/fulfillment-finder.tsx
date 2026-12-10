@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { STORE_LOCATIONS } from "./store-locations";
 import "./fulfillment-finder.css";
 import dynamic from "next/dynamic";
@@ -46,7 +46,12 @@ function calculateDistance(
   return 2 * R * Math.asin(Math.sqrt(a));
 }
 
-export default function FulfillmentFinder() {
+export default function FulfillmentFinder({
+  onCheckoutEligibleChange,
+}: {
+  /* Told whether the shopper has a ZIP inside the delivery zone */
+  onCheckoutEligibleChange?: (eligible: boolean) => void;
+} = {}) {
   const [method, setMethod] =
     useState<FulfillmentMethod>("delivery");
 
@@ -58,6 +63,15 @@ export default function FulfillmentFinder() {
   const [error, setError] = useState("");
   const [customerLocation, setCustomerLocation] =
   useState<[number, number] | null>(null);
+
+  // For now, checkout is only open to shoppers whose ZIP passes the delivery check
+  const checkoutEligible = method === "delivery" && deliveryAvailable === true;
+
+  useEffect(() => {
+    onCheckoutEligibleChange?.(checkoutEligible);
+  }, [checkoutEligible, onCheckoutEligibleChange]);
+
+  useEffect(() => () => onCheckoutEligibleChange?.(false), [onCheckoutEligibleChange]);
 
   const checkDelivery = async () => {
     setError("");

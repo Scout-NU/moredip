@@ -153,7 +153,7 @@ export default function Home() {
         />
 
         <div className="relative z-10 flex flex-col items-start justify-center px-6 py-12 text-left md:px-[3vw]">
-          <h1 className="font-league text-[clamp(40px,5vw,96px)] font-normal uppercase leading-[1.1] text-[#fff6e6] [text-shadow:0_2px_14px_rgba(0,0,0,0.3)]">
+          <h1 className="font-league text-[clamp(40px,5vw,96px)] font-normal uppercase leading-[1.1] text-[#fff6e6] [text-shadow:0_2px_14px_rgba(0,0,0,0.3)] origin-top-left scale-y-[1.08]">
             Some things are worth
             <br />
             double-dipping for.

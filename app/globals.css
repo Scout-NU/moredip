@@ -273,9 +273,13 @@ img {
 
 .products-section {
   width: 100%;
-  padding: 5% 5%;
-  /* Same blue as the home page dip conveyor */
-  background: #17a6de;
+  padding: 3% 5% 4%;
+  /* Same cream as the testimonials below */
+  background: #fff3df;
+}
+
+.testimonials-title.products-title {
+  margin-bottom: 2.5%;
 }
 
 .product-grid {
@@ -290,7 +294,7 @@ img {
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  color: #fff;
+  color: var(--foreground);
   text-decoration: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -315,18 +319,20 @@ img {
   overflow: hidden;
 }
 
-/* Name and price line up with the left edge of the 85%-wide photo */
+/* Name and price sit centred under the 85%-wide photo */
 .product-card h2,
 .product-price {
   width: 85%;
-  text-align: left;
+  text-align: center;
 }
 
 .product-card h2 {
   margin: 18px 0 8px;
   font-family: var(--font-barlow-condensed), sans-serif;
-  font-size: 38px;
+  font-size: clamp(24px, 2.3vw, 34px);
   font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
 }
 
 .product-price {
@@ -878,11 +884,8 @@ footer {
   }
 
   .products-section {
-  width: 100%;
-  padding: 5% 5%;
-  /* Same blue as the home page dip conveyor */
-  background: #17a6de;
-}
+    padding: 32px 5% 40px;
+  }
 
   .product-grid {
     grid-template-columns: 1fr;

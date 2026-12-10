@@ -81,7 +81,7 @@ export default function RootLayout({
             {/* Right navigation */}
             <nav className="nav-right" aria-label="Right navigation">
               <Link href="/about" className="desktop-only">About</Link>
-              <CartButton className="cursor-pointer" />
+              <CartButton className="cursor-pointer" showCount />
             </nav>
 
             {/* Announcement bar */}

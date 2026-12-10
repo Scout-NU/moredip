@@ -202,3 +202,29 @@ body:has(.cart-drawer-dialog[open]) {
     width: 100%;
   }
 }
+
+/* Item count badge on the header's Cart button */
+.cart-button {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: #fff;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  pointer-events: none;
+}

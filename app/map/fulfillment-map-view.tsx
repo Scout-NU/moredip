@@ -26,16 +26,28 @@ function MapZoom({
   const map = useMap();
 
   useEffect(() => {
-    if (mode === "retail") {
-      map.flyTo(NYC, 16, { duration: 1.2 });
-    } else if (mode === "pickup") {
-      map.flyTo(BOSTON, 15, { duration: 1.2 });
-    } else if (customerLocation) {
-      map.flyTo(customerLocation, 11, { duration: 1.2 });
+    const [target, zoom]: [[number, number], number] =
+      mode === "retail" ? [NYC, 16]
+      : mode === "pickup" ? [BOSTON, 15]
+      : customerLocation ? [customerLocation, 11]
+      : [BOSTON, 10];
+
+    // While the cart popup is closed the map has no size, and an animated
+    // flyTo works out NaN coordinates and throws. Jump there instead.
+    const size = map.getSize();
+    if (!size.x || !size.y) {
+      map.setView(target, zoom, { animate: false });
     } else {
-      map.flyTo(BOSTON, 10, { duration: 1.2 });
+      map.flyTo(target, zoom, { duration: 1.2 });
     }
   }, [mode, customerLocation, map]);
+
+  // Redraw the map once the popup opens and it gets a real size
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
 
   return null;
 }

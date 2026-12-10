@@ -23,6 +23,8 @@ export default function Home() {
 
       {/* Products */}
       <section className="products-section" id="products">
+        <h2 className="testimonials-title products-title">Shop All Products</h2>
+
         <div className="product-grid">
           {products.map((product) => (
             <Link href={`/products/${product.slug}`} className="product-card" key={product.slug}>
