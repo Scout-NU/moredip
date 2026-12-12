@@ -11,17 +11,17 @@ const whyMoreDip = [
   {
     image: "/images/why-friends.jpg",
     alt: "Two friends holding up MoreDip tubs",
-    label: "reason why",
+    label: "Made from real ingredients",
   },
   {
     image: "/images/why-booth.jpg",
     alt: "MoreDip booth at an outdoor market",
-    label: "reason why",
+    label: "No GMOs",
   },
   {
     image: "/images/why-tubs.jpg",
     alt: "Mexican Street Corn and Spinach Artichoke tubs up close",
-    label: "reason why",
+    label: "No artificial flavors",
   },
 ];
 
@@ -44,29 +44,47 @@ export default function Home() {
         Mobile: circle and heading side by side, paragraph full width below.
         Tablet and up: circle on the left, heading and paragraph on the right.
       */}
-      <section
-        id="home"
-        className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-8 bg-[#FFF2DF] px-6 py-10 md:min-h-[550px] md:grid-cols-2 md:gap-x-10 md:gap-y-6 md:px-12 md:py-12 lg:px-16"
-      >
-        {/* Circle */}
-        <div className="flex items-center justify-center md:row-span-2">
-          <div
-            className="aspect-square w-[min(38vw,180px)] overflow-hidden rounded-full bg-[#d9d9d9] bg-cover bg-center md:w-[min(40vw,500px)]"
-            style={{
-              backgroundImage: "url('/images/about-labeling-tubs.jpg')",
-            }}
-          />
-        </div>
+      <section className="about-story">
+        <div
+          className="about-founder-image"
+          style={{
+            backgroundImage: "url('/images/sevinch.jpg')",
+          }}
+        />
 
-        {/* Heading */}
-        <h1 className="font-league text-[40px] font-normal leading-[1.05] text-[#F94513] sm:text-[54px] md:self-end lg:text-[70px]">
-          Wait, how did we get here?
-        </h1>
+        <h1>Wait, how did we get here?</h1>
 
-        {/* Paragraph */}
-        <p className="col-span-2 px-2 text-[22px] font-normal leading-[normal] text-black sm:px-4 sm:text-[25px] md:col-span-1 md:col-start-2 md:max-w-[550px] md:self-start md:px-0">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sit amet semper diam. Sed quis sollicitudin est. Sed dolor lorem, pharetra eget lacus vel, convallis pharetra orci. Pellentesque sit amet est nibh. Mauris quis elit et orci euismod efficitur. Suspendisse sodales porttitor turpis at malesuada. Mauris sagittis ipsum tortor, ut tempus justo lacinia sed. Cras aliquet sit amet orci nec venenatis. Maecenas varius semper nulla et rhoncus. Quisque eu ipsum rutrum, pretium metus sit amet, volutpat ipsum.
+        <p>
+          MOREDIP was born from a simple idea: eating better shouldn&apos;t mean 
+          giving up the foods you love. After one too many post-workout snacks that 
+          left me wishing my favorite dips came with more nutritional value, I decided 
+          to make my own.
         </p>
+
+        <p>
+          I&apos;m Sevinch, the founder of MOREDIP, a first-generation American,
+          lifelong snack lover, and someone who believes food can taste better,
+          WHILE being better for you. With a background in computer science
+          and business, I never imagined I&apos;d find myself building a food brand
+          from scratch. But what started as experimenting in my kitchen to selling out 
+          at fitness events, MOREDIP quickly turned into something bigger.
+        </p>
+
+        <p>
+          I created MOREDIP to give your favorite dips a little more: more protein, more 
+          thoughtful ingredients, and more reasons to bring people together. By reworking 
+          familiar favorites with ingredients like Greek yogurt and cottage cheese, we&apos;re 
+          making dips that deliver on the creamy textures and delicious flavors you already love, 
+          without compromising on what goes into them.
+        </p>
+
+        <p>
+          We&apos;re here for the people who want more out of their food and more
+          out of life. Whether it&apos;s a night in with friends, a post-workout snack, or the 
+          centerpiece of your next get-together, there&apos;s always room for a little more dip.
+        </p>
+
+        <strong>More to love. More to share. Always MOREDIP.</strong>
       </section>
 
       {/* Conveyor strip */}
@@ -101,11 +119,11 @@ export default function Home() {
 </section>
 
     {/* Conveyor strip */}
-    {/* <TextConveyor
+    <TextConveyor
       text="MORE TO DIP INTO."
       background="#FFD208"
       color="#17A6DE"
-    /> */}
+    />
 
       </div>
     );

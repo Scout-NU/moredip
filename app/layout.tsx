@@ -8,6 +8,7 @@ import { CartButton, CartProvider } from "./components/cart-drawer";
 import { products } from "./products/products";
 import { getShopifyStoreDomain } from "@/lib/shopify-store-domain";
 import Footer from "./components/footer";
+import TextConveyor from "./components/text-conveyor";
 import ConveyorTrack from "./components/conveyor-track";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
@@ -61,7 +62,9 @@ export default function RootLayout({
           <header className="site-header">
             {/* Left navigation */}
             <nav className="nav-left" aria-label="Left navigation">
-              <MobileMenu />
+              <div className="mobile-only">
+                <MobileMenu />
+              </div>
               <Link href="/products" className="desktop-only">Products</Link>
               <Link href="/waitlist" className="desktop-only">Join the Waitlist</Link>
             </nav>
@@ -86,21 +89,12 @@ export default function RootLayout({
 
             {/* Announcement bar */}
             <div className="announcement-bar">
-              <ConveyorTrack className="announcement-track">
-                {[0, 1].map((group) => (
-                  <div
-                    className="announcement-group"
-                    key={group}
-                    aria-hidden={group === 1}
-                  >
-                    {Array.from({ length: 12 }).map((_, i) => (
-                      <span key={i}>
-                        21G OF PROTEIN PER SERVING.
-                      </span>
-                    ))}
-                  </div>
-                ))}
-              </ConveyorTrack>
+              {/* Announcement bar */}
+              <TextConveyor
+                text="7G OF PROTEIN PER SERVING."
+                background="#D62050"
+                color="#FFD208"
+              />
             </div>
           </header>
 
