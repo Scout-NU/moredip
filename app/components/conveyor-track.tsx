@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
@@ -6,7 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react";
   Shared speed for every conveyor on the site, in pixels per second.
   Change this one number to speed up or slow down all conveyors.
 */
-export const CONVEYOR_SPEED_PX_PER_SECOND = 40;
+export const CONVEYOR_SPEED_PX_PER_SECOND = 80;
 
 export default function ConveyorTrack({
   className,
@@ -23,6 +24,7 @@ export default function ConveyorTrack({
 
     const update = () => {
       const loopDistance = track.scrollWidth / 2;
+
       if (loopDistance > 0) {
         track.style.animationDuration = `${
           loopDistance / CONVEYOR_SPEED_PX_PER_SECOND
@@ -34,7 +36,17 @@ export default function ConveyorTrack({
 
     const observer = new ResizeObserver(update);
     observer.observe(track);
-    return () => observer.disconnect();
+
+    if (track.parentElement) {
+      observer.observe(track.parentElement);
+    }
+
+    window.addEventListener("load", update);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", update);
+    };
   }, []);
 
   return (
