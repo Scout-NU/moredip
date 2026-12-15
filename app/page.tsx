@@ -4,7 +4,7 @@ import Link from "next/link";
 import ConveyorTrack from "./components/conveyor-track";
 import DipCloseupCarousel from "./components/dip-closeup-carousel";
 // Uncomment along with the "Find us at..." conveyor below
-import TextConveyor from "./components/text-conveyor";
+// import TextConveyor from "./components/text-conveyor";
 import { gallery } from "./data/gallery";
 
 /* ========================================

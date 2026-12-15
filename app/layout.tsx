@@ -9,7 +9,6 @@ import { products } from "./products/products";
 import { getShopifyStoreDomain } from "@/lib/shopify-store-domain";
 import Footer from "./components/footer";
 import TextConveyor from "./components/text-conveyor";
-import ConveyorTrack from "./components/conveyor-track";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 

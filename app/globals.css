@@ -785,24 +785,6 @@ footer {
   width: max-content;
 }
 
-.text-conveyor {
-  width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.text-conveyor-track {
-  display: flex;
-  width: max-content;
-  animation: text-conveyor-scroll linear infinite;
-}
-
-.text-conveyor-group {
-  display: flex;
-  flex-shrink: 0;
-  width: max-content;
-}
-
 .text-conveyor-item {
   flex-shrink: 0;
   padding: 10px 5px;
