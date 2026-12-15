@@ -40,9 +40,9 @@ const products = [
       "Only 90 calories per serving",
     ],
     shortName: "SPINACH ARTICHOKE",
-    background: "#80b51b",
+    background: "#7FB51A",
     border: "#24551d",
-    textColor: "#d62050",
+    textColor: "#D62150",
     image: "/images/closeup-spinach-artichoke.png",
     closeupImage: "/images/closeup-spinach-artichoke.png",
   },
@@ -133,7 +133,7 @@ export default function Home() {
 
       <section
         id="home"
-        className="relative flex min-h-[460px] w-full items-center justify-start overflow-hidden bg-[#3274a9] md:h-[clamp(380px,37vw,542px)] md:min-h-0"
+        className="relative w-full overflow-hidden"
       >
         {/*
           The photo is only 1010px wide, so on desktop it is shown at (or
@@ -142,21 +142,21 @@ export default function Home() {
           background behind the text. On mobile it simply fills the hero.
           If a higher-res photo comes in, swap the file and its width/height.
         */}
-        <Image
-          src="/images/home-hero-pickleball.jpg"
-          alt=""
-          width={1010}
-          height={542}
-          priority
-          unoptimized
-          className="absolute inset-0 h-full w-full object-cover object-[70%_center] md:left-auto md:right-0 md:w-auto md:max-w-none md:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
-        />
+        
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="block w-full h-auto"
+        >
+          <source src="/videos/moredip-hero.mp4" type="video/mp4" />
+        </video>
 
-        <div className="relative z-10 flex flex-col items-start justify-center px-6 py-12 text-left md:px-[3vw]">
-          <h1 className="font-league text-[clamp(40px,5vw,96px)] font-normal uppercase leading-[1.1] text-[#fff6e6] [text-shadow:0_2px_14px_rgba(0,0,0,0.3)] origin-top-left scale-y-[1.08]">
-            Some things are worth
-            <br />
-            double-dipping for.
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+          <h1 className="font-league text-[clamp(40px,5vw,96px)] font-normal uppercase leading-[1.1] text-[#fff6e6] [text-shadow:0_2px_14px_rgba(0,0,0,0.3)]">
+            Some things are worth<br />double-dipping for.
           </h1>
 
           <Link

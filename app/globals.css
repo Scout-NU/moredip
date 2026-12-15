@@ -767,8 +767,238 @@ footer {
   }
 }
 
+.text-conveyor {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.text-conveyor-track {
+  display: flex;
+  width: max-content;
+  animation: text-conveyor-scroll linear infinite;
+}
+
+.text-conveyor-group {
+  display: flex;
+  flex-shrink: 0;
+  width: max-content;
+}
+
+.text-conveyor-item {
+  flex-shrink: 0;
+  padding: 10px 5px;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+@keyframes text-conveyor-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* ========================================
-   10. TABLET RESPONSIVENESS
+   ABOUT PAGE
+======================================== */
+
+/* ---------- ABOUT STORY ---------- */
+
+.about-story {
+  width: 100%;
+  padding: 5% 7%;
+  background-color: #FFF2DF;
+  color: #111;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 32px !important;
+  line-height: 1.5;
+}
+
+.about-story p {
+  font-size: 32px !important;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+.about-story h1 {
+  margin: 0 0 30px;
+  color: #ed3d19;
+  font-family: var(--font-league-gothic), sans-serif;
+  font-size: 96px !important;
+  line-height: 1.05;
+}
+
+/* Founder image - square with text wrapping */
+.about-founder-image {
+  float: left;
+  display: block;
+  width: min(45vw, 520px);
+  aspect-ratio: 1 / 1;
+  margin: 8px 36px 36px 0;
+
+  border-radius: 0;
+  clip-path: none;
+  shape-outside: none;
+
+  background-size: cover;
+  background-position: 30% 20%;
+  background-repeat: no-repeat;
+}
+
+/* Closing statement */
+.about-story strong {
+  display: inline-block;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ---------- ABOUT CONVEYOR ---------- */
+
+.about-story + .text-conveyor {
+  width: 100%;
+}
+
+/* ---------- WHY MOREDIP ---------- */
+
+.why-moredip {
+  width: 100%;
+  background-color: #d62050;
+  padding: 64px 32px;
+}
+
+.why-moredip h2 {
+  font-family: var(--font-league-gothic), sans-serif;
+  font-size: 70px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #FFD208;
+  text-align: center;
+}
+
+.why-moredip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1400px;
+  margin: 64px auto 0;
+}
+
+.why-moredip-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.why-moredip-image {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.why-moredip-item p {
+  margin-top: 24px;
+  color: #FFD208;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+  .about-story {
+    font-size: 27px;
+  }
+
+  .about-story p {
+    font-size: 27px;
+  }
+
+  .about-story h1 {
+    font-size: 72px;
+  }
+
+  .about-story strong {
+    font-size: 29px;
+  }
+
+  .about-founder-image {
+    width: 42vw;
+    margin-right: 26px;
+  }
+
+  .why-moredip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .about-story {
+    padding: 36px 6%;
+    font-size: 23px;
+    line-height: 1.45;
+  }
+
+  .about-founder-image {
+    float: none;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 28px;
+  }
+
+  .about-story h1 {
+    font-size: 54px;
+    margin-bottom: 22px;
+  }
+
+  .about-story p {
+    font-size: 23px;
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+
+  .about-story strong {
+    font-size: 25px;
+  }
+
+  .why-moredip {
+    padding: 48px 20px;
+  }
+
+  .why-moredip h2 {
+    font-size: 48px;
+  }
+
+  .why-moredip-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .why-moredip-image {
+    width: min(75vw, 320px);
+  }
+
+  .why-moredip-item p {
+    font-size: 26px;
+  }
+}
+
+/* ========================================
+   11. TABLET RESPONSIVENESS
 ======================================== */
 
 @media (max-width: 1024px) {
@@ -814,7 +1044,7 @@ footer {
 }
 
 /* ========================================
-   11. MOBILE RESPONSIVENESS
+   12. MOBILE RESPONSIVENESS
 ======================================== */
 
 @media (max-width: 640px) {
@@ -911,18 +1141,7 @@ footer {
 }
 
 /* ========================================
-   13. ACCESSIBILITY
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .announcement-track,
-  .home-products-track {
-    animation: none;
-  }
-}
-
-/* ========================================
-   12. MOBILE MENU
+   13. MOBILE MENU
 ======================================== */
 
 .menu-toggle {
@@ -938,12 +1157,32 @@ footer {
   cursor: pointer;
 }
 
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: inline-flex;
+}
+
 @media (max-width: 767px) {
-  .menu-toggle {
+  .menu-toggle,
+  .mobile-only {
     display: inline-flex;
   }
 
   .desktop-only {
     display: none;
+  }
+}
+
+/* ========================================
+   14. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track,
+  .home-products-track {
+    animation: none;
   }
 }
