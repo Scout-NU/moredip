@@ -77,7 +77,7 @@ function ProductCard({
   product: (typeof products)[number];
 }) {
   return (
-    <div className="relative aspect-square w-[220px] shrink-0 rounded-full shadow-[0_10px_20px_rgba(0,0,0,0.25)] sm:w-[270px] lg:w-[310px]">
+    <div className="relative aspect-square w-[220px] shrink-0 rounded-full sm:w-[270px] lg:w-[310px]">
       <Image
         src={product.image}
         alt={`MoreDip ${product.name} tub`}

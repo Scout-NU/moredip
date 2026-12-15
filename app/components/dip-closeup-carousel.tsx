@@ -237,7 +237,7 @@ function CalloutText({
 
   return (
     <p
-      className="absolute z-30 font-bold leading-[1.1] transition-colors duration-500 [text-shadow:0_2px_4px_rgba(0,0,0,0.25)]"
+      className="absolute z-30 font-bold leading-[1.1] transition-colors duration-500"
       style={{
         ...position,
         width: cqw(layout, layout.textMaxWidth),
@@ -335,7 +335,7 @@ function DipTitle({
 }) {
   return (
     <p
-      className="min-w-[200px] text-center text-[24px] font-bold uppercase leading-tight [text-shadow:0_2px_4px_rgba(0,0,0,0.25)]"
+      className="min-w-[200px] text-center text-[24px] font-bold uppercase leading-tight"
       style={{ color: dip.textColor }}
       aria-live={announce ? "polite" : "off"}
     >
