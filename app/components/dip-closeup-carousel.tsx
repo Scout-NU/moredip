@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
+import { usePauseMotion } from "./accessibility-menu";
 
 
 export type CloseupDip = {
@@ -401,7 +402,8 @@ export default function DipCloseupCarousel({
     click always gets the full interval before the next automatic move.
     It pauses while the visitor hovers over or tabs into the section.
   */
-  const paused = hovered || focused || reducedMotion;
+  const pauseMotion = usePauseMotion();
+  const paused = hovered || focused || reducedMotion || pauseMotion;
 
   useEffect(() => {
     if (paused) return;

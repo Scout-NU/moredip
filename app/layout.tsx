@@ -8,6 +8,8 @@ import { CartButton, CartProvider } from "./components/cart-drawer";
 import { products } from "./products/products";
 import { getShopifyStoreDomain } from "@/lib/shopify-store-domain";
 import Footer from "./components/footer";
+import AccessibilityMenu from "./components/accessibility-menu";
+import { applySavedSettingsScript } from "./components/accessibility-settings";
 import ConveyorTrack from "./components/conveyor-track";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
@@ -55,7 +57,13 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${leagueGothic.variable} h-full antialiased`}
+      /* The accessibility script below adds classes before React loads */
+      suppressHydrationWarning
     >
+      <head>
+        {/* Apply saved accessibility settings before the page paints */}
+        <script dangerouslySetInnerHTML={{ __html: applySavedSettingsScript }} />
+      </head>
       <body className="flex min-h-screen w-full min-w-0 flex-col overflow-x-clip">
         <CartProvider shopifyDomain={shopifyDomain} products={cartProducts}>
           <header className="site-header">
@@ -109,6 +117,8 @@ export default function RootLayout({
           </main>
 
           <Footer />
+
+          <AccessibilityMenu />
         </CartProvider>
       </body>
     </html>

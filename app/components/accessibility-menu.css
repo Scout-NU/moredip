@@ -1,0 +1,262 @@
+/* ========================================
+   ACCESSIBILITY MENU (the button and its panel)
+======================================== */
+
+.a11y-menu {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--font-barlow-condensed), sans-serif;
+}
+
+.a11y-launcher {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #17a6de;
+  color: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.a11y-launcher:hover {
+  background: #128bb7;
+  transform: scale(1.06);
+}
+
+.a11y-launcher:focus-visible,
+.a11y-panel button:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+.a11y-panel {
+  width: min(330px, calc(100vw - 32px));
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding: 18px;
+  border: 2px solid #000;
+  border-radius: 14px;
+  background: #fff3df;
+  color: #000;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+}
+
+.a11y-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.a11y-panel h2 {
+  margin: 0;
+  color: #d62050;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.a11y-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+}
+
+.a11y-close:hover {
+  background: rgb(0 0 0 / 8%);
+}
+
+/* Text size row */
+
+.a11y-text-size {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.a11y-text-size-label {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.a11y-text-size-label strong {
+  display: block;
+  color: #555;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.a11y-text-size-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.a11y-text-size-buttons button {
+  min-width: 48px;
+  height: 40px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  background: #ffd208;
+  color: #000;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-text-size-buttons button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Toggle tiles */
+
+.a11y-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.a11y-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 84px;
+  padding: 10px 8px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.a11y-toggle:hover {
+  border-color: rgb(0 0 0 / 30%);
+}
+
+.a11y-toggle[aria-pressed="true"] {
+  border-color: #000;
+  background: #17a6de;
+  color: #fff;
+}
+
+.a11y-reset {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-reset:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .a11y-menu {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .a11y-launcher {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ========================================
+   WHAT EACH SETTING DOES
+   (classes are added to <html> by the menu)
+======================================== */
+
+/* Bigger text: the site is sized in pixels, so the page content is zoomed */
+html.a11y-text-1 main,
+html.a11y-text-1 footer,
+html.a11y-text-1 .cart-drawer-panel {
+  zoom: 1.15;
+}
+
+html.a11y-text-2 main,
+html.a11y-text-2 footer,
+html.a11y-text-2 .cart-drawer-panel {
+  zoom: 1.3;
+}
+
+/* Readable font: swap the condensed display fonts for a plain, wide one */
+html.a11y-readable-font body *:not(svg, svg *) {
+  font-family: Verdana, Tahoma, Arial, sans-serif !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* High contrast: stronger colours and solid black body text */
+html.a11y-high-contrast {
+  filter: contrast(1.3);
+}
+
+html.a11y-high-contrast p,
+html.a11y-high-contrast li {
+  text-shadow: none !important;
+}
+
+/* Highlight links: make every link and button easy to spot */
+html.a11y-highlight-links a,
+html.a11y-highlight-links main button,
+html.a11y-highlight-links footer button,
+html.a11y-highlight-links .site-header button {
+  outline: 3px solid #000 !important;
+  outline-offset: 2px;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Line spacing: more room between lines and words */
+html.a11y-line-spacing p,
+html.a11y-line-spacing li,
+html.a11y-line-spacing label {
+  line-height: 1.8 !important;
+  word-spacing: 0.12em !important;
+}
+
+/* Pause animations: stop the scrolling conveyors and other motion */
+html.a11y-pause-motion *,
+html.a11y-pause-motion *::before,
+html.a11y-pause-motion *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+}
